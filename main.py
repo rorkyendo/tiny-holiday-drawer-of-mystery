@@ -23,6 +23,10 @@ LINE = (
 
 def main() -> None:
     # Gate checks, mirrored locally so a bad edit fails before submit.
+    # Brief checks too: a named holiday, then a way to celebrate it.
+    name, sep, celebration = LINE.partition(": ")
+    assert sep and name.endswith(" Day"), "entry must name a holiday"
+    assert celebration.endswith("."), "celebration must be one line"
     assert "\n" not in LINE, "entry must be one line"
     assert LINE.strip(), "entry must not be only whitespace"
     assert 1 <= len(LINE) <= 140, "entry outside 1-140 characters"
